@@ -1,0 +1,10 @@
+services:
+  evaluator:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./reports:/app/reports
+      - ./sample_data:/app/sample_data

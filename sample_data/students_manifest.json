@@ -1,0 +1,31 @@
+{
+  "students": [
+    {
+      "student_id": "STU_001",
+      "student_name": "Ananya R",
+      "student_email": "ananya.r@school.edu",
+      "pages": [
+        "sample_data/students/STU_001_page_1.png",
+        "sample_data/students/STU_001_page_2.png"
+      ]
+    },
+    {
+      "student_id": "STU_002",
+      "student_name": "Karthik S",
+      "student_email": "karthik.s@school.edu",
+      "pages": [
+        "sample_data/students/STU_002_page_1.png",
+        "sample_data/students/STU_002_page_2.png"
+      ]
+    },
+    {
+      "student_id": "STU_003",
+      "student_name": "Meena P",
+      "student_email": "meena.p@school.edu",
+      "pages": [
+        "sample_data/students/STU_003_page_1.png",
+        "sample_data/students/STU_003_page_2.png"
+      ]
+    }
+  ]
+}

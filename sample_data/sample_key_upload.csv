@@ -1,0 +1,5 @@
+q_no,q_type,max_marks,prompt,expected_answer,keywords
+Q1,mcq,2,What is the chemical symbol for Water? (A) H2O (B) CO2 (C) O2,A,
+Q2,true_false,2,True or False: The Earth orbits the Sun.,True,
+Q3,numerical,4,If speed is 20 m/s and time is 5 s what is distance?,100 m,
+Q4,short_answer,6,Name the three states of matter and give a short note.,Solid liquid and gas are the three states of matter.,solid;liquid;gas

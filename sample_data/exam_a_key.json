@@ -1,0 +1,93 @@
+{
+  "exam_id": "EXAM_A",
+  "title": "Exam A \u2014 General Science Unit Test",
+  "language": "en",
+  "total_marks": 20,
+  "questions": [
+    {
+      "q_no": "Q1",
+      "q_type": "mcq",
+      "max_marks": 2,
+      "prompt": "What is the SI unit of electric current? (A) Volt (B) Ampere (C) Ohm (D) Watt",
+      "expected_answer": "B"
+    },
+    {
+      "q_no": "Q2",
+      "q_type": "true_false",
+      "max_marks": 2,
+      "prompt": "True or False: Sound waves can travel through a vacuum.",
+      "expected_answer": "False"
+    },
+    {
+      "q_no": "Q3",
+      "q_type": "numerical",
+      "max_marks": 4,
+      "prompt": "A body of mass 5 kg accelerates at 10 m/s^2. Calculate the force applied.",
+      "expected_answer": "50 N",
+      "tolerance": 0.1
+    },
+    {
+      "q_no": "Q4",
+      "q_type": "short_answer",
+      "max_marks": 6,
+      "prompt": "Briefly explain photosynthesis and state its main reactants and products.",
+      "expected_answer": "Plants convert carbon dioxide and water into glucose and oxygen using sunlight and chlorophyll.",
+      "rubric": [
+        {
+          "criterion": "Mentions reactants (carbon dioxide and water)",
+          "marks": 2,
+          "keywords": [
+            "carbon dioxide",
+            "water"
+          ]
+        },
+        {
+          "criterion": "Mentions energy source and pigment (sunlight and chlorophyll)",
+          "marks": 2,
+          "keywords": [
+            "sunlight",
+            "chlorophyll"
+          ]
+        },
+        {
+          "criterion": "Mentions products (glucose and oxygen)",
+          "marks": 2,
+          "keywords": [
+            "glucose",
+            "oxygen"
+          ]
+        }
+      ]
+    },
+    {
+      "q_no": "Q5",
+      "q_type": "descriptive",
+      "max_marks": 6,
+      "prompt": "State Newton's Second Law of Motion and give one everyday example.",
+      "expected_answer": "Force equals mass times acceleration (F = m * a). Pushing an empty shopping cart requires less force than a full one.",
+      "rubric": [
+        {
+          "criterion": "States the formula or proportionality (F = m * a / mass / acceleration)",
+          "marks": 3,
+          "keywords": [
+            "force",
+            "mass",
+            "acceleration"
+          ]
+        },
+        {
+          "criterion": "Provides a valid everyday example (cart, car, ball, or bike)",
+          "marks": 3,
+          "keywords": [
+            "cart",
+            "push",
+            "ball",
+            "car",
+            "bike"
+          ],
+          "match_mode": "any"
+        }
+      ]
+    }
+  ]
+}

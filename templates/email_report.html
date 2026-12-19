@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ report.exam_title }} — Evaluation Report</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f6f8fa; color: #1f2328; margin: 0; padding: 24px; }
+    .card { max-width: 720px; margin: 0 auto; background: #ffffff; border: 1px solid #d0d7de; border-radius: 12px; padding: 28px; }
+    .header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #e5e7eb; padding-bottom: 14px; margin-bottom: 18px; }
+    .score { font-size: 28px; font-weight: 700; color: #0969da; }
+    .meta { font-size: 13px; color: #57606a; margin-top: 4px; }
+    .alert { background: #fff8c5; border: 1px solid #d4a72c; border-radius: 8px; padding: 14px; margin-bottom: 20px; }
+    .alert h3 { margin: 0 0 8px 0; font-size: 15px; }
+    .mistake { margin: 8px 0; font-size: 14px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { border: 1px solid #d8dee4; padding: 10px; text-align: left; vertical-align: top; }
+    th { background: #f6f8fa; font-weight: 600; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .CORRECT { background: #dafbe1; color: #1a7f37; }
+    .PARTIAL { background: #fff8c5; color: #9a6700; }
+    .WRONG, .NOT_ATTEMPTED { background: #ffebe9; color: #cf222e; }
+    .footer { margin-top: 22px; font-size: 12px; color: #57606a; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div>
+        <h2 style="margin: 0;">{{ report.exam_title }}</h2>
+        <div class="meta">Student: {{ report.student_name }} ({{ report.student_id }}) · {{ report.student_email }}</div>
+      </div>
+      <div class="score">{{ report.total_awarded }} / {{ report.total_max }}</div>
+    </div>
+
+    <p style="margin: 0 0 16px 0;">
+      Percentage: <strong>{{ report.percentage }}%</strong> ·
+      Graded by Python: <strong>{{ report.python_graded_count }}</strong> ·
+      Graded by LLM: <strong>{{ report.llm_calls_used }}</strong>
+      {% if report.review_flags %}
+        · <strong style="color:#9a6700;">Flagged for teacher review: {{ report.review_flags | join(', ') }}</strong>
+      {% endif %}
+    </p>
+
+    {% set mistakes = report.question_evaluations | selectattr('status', 'in', ['WRONG', 'PARTIAL', 'NOT_ATTEMPTED']) | list %}
+    {% if mistakes %}
+    <div class="alert">
+      <h3>Pinpointed Mistakes to Review</h3>
+      {% for item in mistakes %}
+      <div class="mistake">
+        <strong>{{ item.q_no }} ({{ item.awarded_marks }} / {{ item.max_marks }} — {{ item.status }}):</strong>
+        {% if item.student_answer %}
+          <div>You wrote: <em>{{ item.student_answer }}</em></div>
+        {% endif %}
+        <div>Expected: <strong>{{ item.expected_answer }}</strong></div>
+        {% if item.mistake_summary %}<div>Issue: {{ item.mistake_summary }}</div>{% endif %}
+        {% if item.fix_suggestion %}<div>How to fix: {{ item.fix_suggestion }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <h3 style="margin: 18px 0 6px 0; font-size: 16px;">Full Question-by-Question Breakdown</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Q#</th>
+          <th>Status</th>
+          <th>Marks</th>
+          <th>Your Answer</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in report.question_evaluations %}
+        <tr>
+          <td><strong>{{ item.q_no }}</strong></td>
+          <td><span class="badge {{ item.status }}">{{ item.status }}</span></td>
+          <td>{{ item.awarded_marks }} / {{ item.max_marks }}</td>
+          <td>{{ item.student_answer or '—' }}</td>
+          <td>{{ item.mistake_summary or 'Clear and accurate.' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="footer">
+      Generated in question paper order ({{ report.exam_id }}). If any handwritten text looks misread, reply to request a teacher review.
+    </div>
+  </div>
+</body>
+</html>
