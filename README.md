@@ -1,4 +1,8 @@
-# AI Exam Evaluator
+## AI Exam Evaluator
+
+Multi-language AI exam evaluator using PaddleOCR, zero-token Python grading for objective answers, and any OpenAI-compatible LLM (BYOM) for rubric-based scoring.
+
+<img width="2720" height="1530" alt="Gemini_Generated_Image_0906f417aa88f1b9" src="https://github.com/user-attachments/assets/56917001-85e8-40d8-b707-a4139401f9f6" /># AI Exam Evaluator
 
 Multi-language AI exam evaluator using **PaddleOCR**, zero-token **Python grading** for objective answers, and any **OpenAI-compatible LLM (BYOM)** for rubric-based scoring.
 
